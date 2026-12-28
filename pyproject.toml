@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leaseport"
+version = "0.1.0"
+description = "本机开发进程与端口的租约和归属管理，Windows 优先"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+leaseport = "leaseport_core:main"
+
+[tool.setuptools]
+py-modules = ["leaseport_core"]
