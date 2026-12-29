@@ -8,7 +8,9 @@
 
 ## 用法
 
-需要 Python 3.9 以上。双击 `启动程序.pyw` 打开独立窗口（原生界面，不用浏览器），能看端口、归属、孤儿进程，选中一行可停止、锁定或重启服务。命令行用法：
+Windows 用户直接下载 [LeasePort.exe](https://github.com/CHIXUDXZ/leaseport/releases/tag/v0.1.0)（在 Release 的 Assets 里），双击打开独立窗口，不用装 Python。
+
+从源码运行需要 Python 3.9 以上，双击 `启动程序.pyw` 打开独立窗口（原生界面，不用浏览器），能看端口、归属、孤儿进程，选中一行可停止、锁定或重启服务。命令行用法：
 
 ```bat
 python leaseport_core.py list
