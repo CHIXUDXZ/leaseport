@@ -8,7 +8,7 @@
 
 ## 用法
 
-需要 Python 3.9 以上。
+需要 Python 3.9 以上。双击 `启动程序.pyw` 打开独立窗口（原生界面，不用浏览器），能看端口、归属、孤儿进程，选中一行可停止、锁定或重启服务。命令行用法：
 
 ```bat
 python leaseport_core.py list
@@ -29,7 +29,6 @@ python leaseport_core.py agents              :: 按 Agent 会话分组看
 python leaseport_core.py kill --orphaned     :: 清理孤儿进程
 python leaseport_core.py kill 3000           :: 停掉 3000 端口的服务
 python leaseport_core.py free-port           :: 找一个空闲端口
-python leaseport_core.py dashboard           :: 打开本地仪表盘
 ```
 
 带租约启动服务，到期自动回收，不用惦记着关：
@@ -53,20 +52,6 @@ python leaseport_core.py exec --free-port --ttl 120m -- npm run dev
 租约和历史记录存在 `~/.leaseport/`，纯本地，不联网，不收集任何东西。命令行里出现的 token、password 会在显示时打码。
 
 其他命令：`drift` 查端口漂移、`gpu` 查显存归属、`setup-hooks` 给 Claude Code 装会话结束自动回收钩子、`tray` 托盘模式（需 `pip install pystray Pillow`）、`watch` 持续监控、`history` 查操作记录。
-
-## 打包 exe
-
-```bat
-pip install pyinstaller
-pyinstaller --onefile --name LeasePort 启动程序.pyw
-```
-
-生成的 `dist\LeasePort.exe` 是单文件，不需要装 Python。仓库里也配了 GitHub Actions（`.github/workflows/build.yml`），推 tag 后自动在 Windows 上构建并跑冒烟测试。
-
-## 还没做的
-
-- Windows 原生界面（目前是命令行 + Web 仪表盘）
-- 代码签名（未签名的 exe 首次运行会被 SmartScreen 拦一下）
 
 ## 许可
 
