@@ -27,6 +27,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 IS_WIN = sys.platform.startswith("win")
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 HOME = Path.home() / ".leaseport"
 LEASE_FILE = HOME / "leases.json"
 HISTORY_FILE = HOME / "history.jsonl"
