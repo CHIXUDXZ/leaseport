@@ -1,0 +1,27 @@
+name: build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Smoke test
+        run: |
+          python leaseport_core.py doctor
+          python leaseport_core.py list
+      - name: Build exe
+        run: |
+          pip install pyinstaller
+          pyinstaller --onefile --name LeasePort 启动程序.pyw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LeasePort-windows
+          path: dist/LeasePort.exe
